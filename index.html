@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para el amor de mi vida 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:linear-gradient(135deg,#ff9ecf,#ffd6ec);
+font-family:'Poppins',sans-serif;
+overflow:hidden;
+text-align:center;
+}
+
+h1{
+color:white;
+font-size:42px;
+text-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+button{
+padding:14px 30px;
+font-size:20px;
+border:none;
+border-radius:14px;
+cursor:pointer;
+margin:10px;
+transition:0.2s;
+}
+
+#si{
+background:#ff2e7a;
+color:white;
+}
+#si:hover{
+transform:scale(1.1);
+}
+
+#no{
+background:#444;
+color:white;
+position:absolute;
+}
+
+.heart{
+position:absolute;
+color:#ff2e7a;
+font-size:20px;
+animation:float linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+.clickHeart{
+position:absolute;
+color:#ff2e7a;
+font-size:25px;
+animation:pop 1s forwards;
+}
+
+@keyframes pop{
+0%{transform:scale(1);}
+100%{transform:scale(3);opacity:0;}
+}
+
+.poema{
+max-width:650px;
+font-size:26px;
+color:white;
+font-family:'Dancing Script',cursive;
+animation:aparecer 2s;
+}
+
+@keyframes aparecer{
+from{opacity:0; transform:translateY(40px);}
+to{opacity:1;}
+}
+
+.hidden{display:none;}
+</style>
+</head>
+
+<body>
+
+<div id="p1">
+<h1>¿QUIERES VER LO QUE HAY ACÁ? 💌</h1>
+<button id="si" onclick="siguiente()">Sí 💗</button>
+<button id="no">No</button>
+</div>
+
+<div id="p2" class="hidden">
+<h1>¿Segura? 😳</h1>
+<button onclick="mostrarPoema()" id="si">Sí, segura 💕</button>
+</div>
+
+<div id="p3" class="hidden">
+<div class="poema">
+<!-- 💌
+<p>
+Eres la luz que ilumina mis días,  
+el abrazo cálido en mis noches frías.  
+Tu voz es mi melodía favorita,  
+y tu corazón, la que siempre me invita.  
+</p>
+
+<p>
+Cada momento a tu lado es un regalo,  
+cada palabra tuya, un tesoro raro.  
+No hay distancia que apague este sentir,  
+porque mi corazón solo sabe de ti.  
+</p>
+
+<p>
+Amor mío, eres mi sol y mi estrella,  
+mi calma, mi alegría y mi centella.  
+Prometo cuidarte, quererte y admirarte,  
+y en cada latido, por siempre amarte. 💖  
+</p>
+</div>-->
+<p>
+Amorcito, hago esto con mucho cariño porque te amo demasiado...
+</p>
+<p>
+Amorcito, hago esto con mucha dedicación y cariño porque te amo demasiado. Nunca había hecho algo así por alguien; tú eres la única.
+
+Quiero agradecerte por hacerme sentir tan bien a tu lado. Aunque a veces haya problemas, siempre terminamos bien, y eso me hace darme cuenta de lo especial que eres para mí.
+
+Quiero que sepas que para mí no eres cualquiera, porque para mí eres mi vida, mi todo. Todo el tiempo que no hablo contigo me distraigo pensando en ti.
+
+Quiero que sepas que te amo con todo mi ser, porque el espacio de mi corazón es muy pequeño para todo el amor que te tengo.
+
+Gracias por todas las sonrisas que me sacas cada día que hablo contigo. Gracias por entenderme y por amarme. Para mí eres perfecta, inigualable y un montón de cosas hermosas. Y no, amor, no te cambiaría por nadie.
+
+Muchas veces lo he dicho y te lo voy a repetir nuevamente:
+NO AMO NI AMARÉ A NADIE DE LA MISMA MANERA QUE TE AMO A TI.
+
+Perdóname por todos mis errores. Siempre trato de cambiar para que te sientas cómoda y segura conmigo. Perdón por aquellas veces que por mis estupideces te hice sentir mal; no es mi intención, de verdad lo siento.
+
+Quiero ser el novio perfecto para ti, aunque sé que todavía me falta mucho, pero lo intento cada día.
+
+Te amo, Pamela. Eres la única que mis ojos adoran, la dueña de mi corazón. Te amo con el amor más sincero y puro que existe.
+
+Te amo, te amo y te amo.
+
+Esto tal vez no sea la gran cosa, pero espero que al menos te haya sacado una sonrisa. Y recuerda: si algún día dudas de mi amor hacia ti, vuelve a esta página y lee todo lo hermoso que hay en mi corazón.
+
+Porque eres la primera… y la última persona para la que haré algo así. ❤️
+💖
+</p>
+</div>
+</div>
+
+<script>
+function crearCorazon(){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*25+15)+"px";
+heart.style.animationDuration=(Math.random()*5+4)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),9000);
+}
+setInterval(crearCorazon,250);
+
+document.addEventListener("click",function(e){
+const heart=document.createElement("div");
+heart.className="clickHeart";
+heart.innerHTML="💖";
+heart.style.left=e.pageX+"px";
+heart.style.top=e.pageY+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),1000);
+});
+
+const no=document.getElementById("no");
+no.addEventListener("mouseover",()=>{
+no.style.left=Math.random()*window.innerWidth+"px";
+no.style.top=Math.random()*window.innerHeight+"px";
+});
+
+function siguiente(){
+document.getElementById("p1").classList.add("hidden");
+document.getElementById("p2").classList.remove("hidden");
+}
+
+function mostrarPoema(){
+document.getElementById("p2").classList.add("hidden");
+document.getElementById("p3").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
